@@ -42,9 +42,16 @@ flowchart LR
 
 - Li+ の既存データを nodes／typed edges へ変換する ingestion adapter
 - Wiki への write-back と、履歴からページを編成する compilation
-- 何を「成功」と認めるかを判断する success oracle
+- MCP server、認証、transport、remote deployment
+- delayed outcome を edge weight の再計算へ接続する attribution policy
 - 既存の RAG、Decision Structure、Wiki 系実装からの移行方法
 - 実履歴での recall、参照 source 数、token cost、過去判断の再利用率による運用評価
+
+## Optional MCP feedback boundary
+
+consuming AI が NGR の検索結果を利用できるように、`search`、`record_source_use`、`record_outcome` の実装前契約を定義しました。source-use は `retrieved -> selected -> validated -> used` に分け、新規 `used` だけを即時 reinforcement へ接続します。correction や rollback は delayed outcome として別に記録し、初期契約では自動的な負の reinforcement にしません。
+
+MCP は core の必須依存ではなく、同一 repository 内の任意 adapter です。詳細は [Optional MCP feedback interface](Optional-MCP-Feedback-Interface) を参照してください。
 
 ## 採用の進め方
 

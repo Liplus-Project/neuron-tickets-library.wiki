@@ -6,9 +6,9 @@ cross-corpus の実データ容量が不足している段階で、feedback-adap
 
 ## Current resolution
 
-次の検証は、単一の実在 D1 source repository 内で development と holdout を identity により完全分離した因果検証として行う。実在 source URL と read-only D1 provenance を必須にし、構築 fixture の mechanism observation ではなく実データの経路フィードバックを評価する。
+この D1 single-corpus route は、`Home` を含めずに development / holdout を各3 credited edge以上で分離できないため waiting である。次の feedback-adaptation evaluation の source selection は [repository-native-controlled-corpus](repository-native-controlled-corpus) に superseded されている。
 
-この検証の pass は単一 corpus に限定する。cross-corpus generalization、大規模性能、既定値変更、production 採用は主張しない。
+D1 capacity が増えた場合だけ、この entry の read-only D1 provenance と identity-disjointness の条件を再評価する。
 
 ## Edges
 
@@ -32,11 +32,12 @@ cross-corpus の実データ容量が不足している段階で、feedback-adap
 
 ## Conclusion
 
-実在データに関する次の主張は、単一 corpus 内の分離された因果検証に限定して進める。cross-corpus 主張は、独立 repository を十分に含む D1 capacity が得られた後の別実験でのみ評価する。
+single-corpus D1 evaluation は D1 capacity が増えるまで再開しない。現在の causal evaluation は repository-native controlled corpus を source とする別 route で進める。
 
 ## Related
 
 - [Issue #40](https://github.com/Liplus-Project/neuron-graph-rag/issues/40) - この決定を適用する single-corpus experiment。
 - [Issue #39](https://github.com/Liplus-Project/neuron-graph-rag/issues/39) - cross-corpus capacity の failure report。
+- [Repository-native controlled corpus](repository-native-controlled-corpus) - 現在の source-selection judgment。
 - [Ceiling-aware feedback adaptation gate](ceiling-aware-feedback-adaptation-gate) - baseline ceiling の採否規則。
 - [Decision Structure index](https://github.com/Liplus-Project/neuron-graph-rag/wiki/Decision-Structure) - entry format、ownership、lifecycle。

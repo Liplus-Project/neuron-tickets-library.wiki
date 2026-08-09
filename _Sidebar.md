@@ -8,3 +8,4 @@
 - [[Observation lifecycle test exception|observation-lifecycle-test-exception]]
 - [[Ceiling-aware feedback adaptation gate|ceiling-aware-feedback-adaptation-gate]]
 - [[Single-corpus real feedback validation|single-corpus-real-feedback-validation]]
+- [[Repository-native controlled corpus|repository-native-controlled-corpus]]

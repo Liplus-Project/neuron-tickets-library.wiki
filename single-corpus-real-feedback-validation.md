@@ -6,7 +6,7 @@ cross-corpus の実データ容量が不足している段階で、feedback-adap
 
 この D1 single-corpus route は、`Home` を含めずに development / holdout を各3 credited edge以上で分離できないため waiting である。次の feedback-adaptation evaluation の source selection は [repository-native-controlled-corpus](repository-native-controlled-corpus) に superseded されている。
 
-D1 capacity が増えた場合だけ、この entry の read-only D1 provenance と identity-disjointness の条件を再評価する。
+D1 capacity が通常運用で増えた場合だけ、この entry の read-only D1 provenance と identity-disjointness の条件を再評価する。評価を再開する目的で D1 の source document、relation edge、repository、または collection を追加しない。
 
 ## Edges
 
@@ -27,10 +27,11 @@ D1 capacity が増えた場合だけ、この entry の read-only D1 provenance 
 - protocol を result-free で固定し、development を一回だけ実行し、gate 通過時だけ holdout を一回だけ実行する。観測後に protocol、fixture、gold、code、docs、result を変更または再実行しない。
 - baseline が 1.0 未満なら strict improvement、1.0 なら全 safety gate を伴う non-regression を適用する。
 - cluster、headroom、または provenance を固定できない場合は、結果を作らず停止する。
+- D1 capacity は評価の外部前提である。テスト用に source document、relation edge、repository、または collection を追加して capacity を満たそうとしない。
 
 ## Conclusion
 
-single-corpus D1 evaluation は D1 capacity が増えるまで再開しない。現在の causal evaluation は repository-native controlled corpus を source とする別 route で進める。
+single-corpus D1 evaluation は、通常運用によって D1 capacity が増えるまで再開しない。テスト目的の D1 拡張は採らない。現在の causal evaluation は repository-native controlled corpus を source とする別 route で進める。
 
 ## Related
 

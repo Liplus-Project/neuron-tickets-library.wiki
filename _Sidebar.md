@@ -10,3 +10,4 @@
 - [[Single-corpus real feedback validation|single-corpus-real-feedback-validation]]
 - [[Repository-native controlled corpus|repository-native-controlled-corpus]]
 - [[Longitudinal feedback adaptation|longitudinal-feedback-adaptation]]
+- [[github-rag-mcp replacement compatibility|github-rag-mcp-replacement-compatibility]]

@@ -1,5 +1,3 @@
-# Ceiling-aware feedback adaptation gate
-
 ## Question
 
 新規 feedback-adaptation experiment で、baseline relation MRR が理論上限の 1.0 に達して strict improvement を示せない場合、採否をどのように判定するか。

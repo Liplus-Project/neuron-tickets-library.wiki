@@ -1,5 +1,3 @@
-# Single-corpus real feedback validation
-
 ## Question
 
 cross-corpus の実データ容量が不足している段階で、feedback-adaptation の実在データ検証をどの範囲で進めるか。

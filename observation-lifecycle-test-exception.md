@@ -1,5 +1,3 @@
-# Observation lifecycle test exception
-
 ## Question
 
 #31 の feedback-adaptation reproduction result が観測済みになった後、frozen experiment と observed result を変えずに変更できる lifecycle test はどれか。

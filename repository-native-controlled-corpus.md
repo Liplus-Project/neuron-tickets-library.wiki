@@ -1,5 +1,3 @@
-# Repository-native controlled corpus
-
 ## Question
 
 実 D1 corpus の容量が分離済み feedback-adaptation evaluation に足りないとき、次の検証用 corpus をどこでどのように固定するか。

@@ -12,4 +12,5 @@
 - [[Longitudinal feedback adaptation|longitudinal-feedback-adaptation]]
 - [[github-rag-mcp replacement compatibility|github-rag-mcp-replacement-compatibility]]
 - [[Evidence-gated local feedback reinforcement|evidence-gated-local-feedback-reinforcement]]
+- [[Confirmed outcome feedback reinforcement|confirmed-outcome-feedback-reinforcement]]
 - [[Frozen output round-trip integrity|frozen-output-round-trip-integrity]]

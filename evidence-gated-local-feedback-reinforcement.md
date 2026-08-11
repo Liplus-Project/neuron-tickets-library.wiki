@@ -6,6 +6,8 @@ success feedback の強化量をどのように決め、少数の成功や局所
 
 ## Current resolution
 
+この judgment は、今後の target policy として [confirmed-outcome-feedback-reinforcement](confirmed-outcome-feedback-reinforcement) に supersede された。以下の used-evidence quorum `3` / normalization `1.0` は、observed artifact と現在の可逆な local deployment を表す既存状態として保持し、successor の mechanics と fresh comparison が完了するまで遡及変更しない。
+
 次の feedback candidate は、学習証拠と serving weight を分離する。
 
 - relation trace 上の独立した success-use evidence を edge identity ごとに蓄積する。
@@ -20,6 +22,7 @@ success feedback の強化量をどのように決め、少数の成功や局所
 - **depends on** [ceiling-aware-feedback-adaptation-gate](ceiling-aware-feedback-adaptation-gate)
 - **depends on** [frozen-output-round-trip-integrity](frozen-output-round-trip-integrity)
 - **informs** [longitudinal-feedback-adaptation](longitudinal-feedback-adaptation)
+- **informs** [confirmed-outcome-feedback-reinforcement](confirmed-outcome-feedback-reinforcement)
 
 ## Background
 
@@ -38,7 +41,7 @@ anchored fusion の固定候補は relation rank を改善すると direct / neg
 
 ## Conclusion
 
-強化レベルは単一の learning-rate 数値から決めず、独立成功が何回で最初の bounded update と rank flip を起こすかという evidence-to-rank 単位で決める。順位安定性は global inhibition や fusion 全体の置換ではなく、quorum 前の不変期間と same-source sibling 内の局所質量保存で確保する。controlled development / holdout の結果に基づき、quorum `3` / normalization `1.0` をローカル MCP instance へ opt-in する。これは可逆な deployment evaluation であり、external corpus generalization、production quality、library / MCP default 採用はまだ主張しない。
+used-evidence quorum `3` / normalization `1.0` は controlled development / holdout を通過した既存 evidence と可逆な local deployment として保持する。今後の target policy は [confirmed-outcome-feedback-reinforcement](confirmed-outcome-feedback-reinforcement) が supersede し、この node の artifact、設定、観測結果を遡及変更しない。
 
 ## Related
 

@@ -11,3 +11,4 @@
 - [[Repository-native controlled corpus|repository-native-controlled-corpus]]
 - [[Longitudinal feedback adaptation|longitudinal-feedback-adaptation]]
 - [[github-rag-mcp replacement compatibility|github-rag-mcp-replacement-compatibility]]
+- [[Evidence-gated local feedback reinforcement|evidence-gated-local-feedback-reinforcement]]

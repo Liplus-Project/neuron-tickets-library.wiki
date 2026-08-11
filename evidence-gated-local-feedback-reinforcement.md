@@ -13,10 +13,12 @@ success feedback の強化量をどのように決め、少数の成功や局所
 - quorum 後の credited reinforcement は既存の bounded learning-rate / maximum-weight 規則を使い、同一 source の uncredited sibling だけへ局所的な mass conservation を適用する。
 - quorum、learning rate、local normalization ratio は result-free rank-elasticity evaluation で固定し、採用値を観測後に調整しない。
 - candidate は default-off とし、relation improvement、direct / lexical / directional-negative non-regression、mutation scope、deterministic replay の development / conditional holdout gate を通過するまで既定値を変えない。
+- fresh canonical evaluation では evidence quorum `3` と same-source sibling normalization `1.0` が development / holdout の全 gate を通過した。この組合せはローカル MCP instance の可逆な opt-in evaluation deployment に進めるが、library / MCP CLI の既定値は quorum `1` / normalization `0.0` のまま維持する。
 
 ## Edges
 
 - **depends on** [ceiling-aware-feedback-adaptation-gate](ceiling-aware-feedback-adaptation-gate)
+- **depends on** [frozen-output-round-trip-integrity](frozen-output-round-trip-integrity)
 - **informs** [longitudinal-feedback-adaptation](longitudinal-feedback-adaptation)
 
 ## Background
@@ -36,7 +38,7 @@ anchored fusion の固定候補は relation rank を改善すると direct / neg
 
 ## Conclusion
 
-強化レベルは単一の learning-rate 数値から決めず、独立成功が何回で最初の bounded update と rank flip を起こすかという evidence-to-rank 単位で決める。順位安定性は global inhibition や fusion 全体の置換ではなく、quorum 前の不変期間と same-source sibling 内の局所質量保存で確保する。この candidate の default 採用は新規 result-free evaluation の通過後に別判断とする。
+強化レベルは単一の learning-rate 数値から決めず、独立成功が何回で最初の bounded update と rank flip を起こすかという evidence-to-rank 単位で決める。順位安定性は global inhibition や fusion 全体の置換ではなく、quorum 前の不変期間と same-source sibling 内の局所質量保存で確保する。controlled development / holdout の結果に基づき、quorum `3` / normalization `1.0` をローカル MCP instance へ opt-in する。これは可逆な deployment evaluation であり、external corpus generalization、production quality、library / MCP default 採用はまだ主張しない。
 
 ## Related
 
@@ -44,6 +46,9 @@ anchored fusion の固定候補は relation rank を改善すると direct / neg
 - [Issue #68](https://github.com/Liplus-Project/neuron-graph-rag/issues/68) - controlled development / holdout evaluation。
 - [Issue #72](https://github.com/Liplus-Project/neuron-graph-rag/issues/72) - feedback rank elasticity 診断。
 - [PR #73](https://github.com/Liplus-Project/neuron-graph-rag/pull/73) - rank-elasticity runner。
+- [Issue #77](https://github.com/Liplus-Project/neuron-graph-rag/issues/77) - fresh canonical evidence-gate evaluation。
+- [PR #78](https://github.com/Liplus-Project/neuron-graph-rag/pull/78) - immutable development / holdout results。
+- [Canonical evidence gate evaluation](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/canonical-evidence-gate-evaluation.md)
 - [Feedback rank elasticity](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/feedback-rank-elasticity.md)
 - [Sibling relation feedback normalization](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/sibling-relation-feedback-normalization.md)
 - [Anchored fusion calibration experiment](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/anchored-fusion-calibration-experiment.md)

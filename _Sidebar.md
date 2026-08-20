@@ -13,5 +13,6 @@
 - [[github-rag-mcp replacement compatibility|github-rag-mcp-replacement-compatibility]]
 - [[Evidence-gated local feedback reinforcement|evidence-gated-local-feedback-reinforcement]]
 - [[Confirmed outcome feedback reinforcement|confirmed-outcome-feedback-reinforcement]]
+- [[Soft-start feedback reinforcement|soft-start-feedback-reinforcement]]
 - [[Real-task shadow feedback validation|real-task-shadow-feedback-validation]]
 - [[Frozen output round-trip integrity|frozen-output-round-trip-integrity]]

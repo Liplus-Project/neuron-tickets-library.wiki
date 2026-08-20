@@ -6,6 +6,8 @@
 
 ## Current resolution
 
+この judgment は、今後の target policy として [soft-start-feedback-reinforcement](soft-start-feedback-reinforcement) に supersede された。以下の confirmed-only policy は、既存 mechanics、controlled comparison、real-task shadow v3 の frozen evidence として保持し、遡及変更しない。
+
 永続的な serving edge reinforcement は `used` ではなく `confirmed` outcome に接続する。
 
 - `retrieved`、`selected`、`validated`、`used` は検索と利用の履歴を保存するが、永続 weight を変更しない。
@@ -40,7 +42,7 @@
 
 ## Conclusion
 
-永続 feedback の品質は利用回数ではなく outcome の意味で選別する。`used` は pending evidence、`confirmed` は最初の通常 bounded update、後続 confirmation は減衰加算とする。used-evidence quorum は既存 controlled evidence と可逆な deployment として保持するが、今後の target policy は confirmed-triggered reinforcement とし、default 採用は新規 mechanics と result-free comparison の通過後に別判断する。
+confirmed-only policy は、used-evidence quorum を outcome の意味で選別する successor として既存 evidence に残す。現在の target policy は [soft-start-feedback-reinforcement](soft-start-feedback-reinforcement) が supersede し、初回 `used` の小さな provisional update と confirmation の残量確定を fresh comparison で検証する。
 
 ## Related
 
@@ -49,4 +51,3 @@
 - [Issue #74](https://github.com/Liplus-Project/neuron-graph-rag/issues/74) / [PR #75](https://github.com/Liplus-Project/neuron-graph-rag/pull/75) - used-evidence quorum candidate。
 - [Issue #77](https://github.com/Liplus-Project/neuron-graph-rag/issues/77) / [PR #78](https://github.com/Liplus-Project/neuron-graph-rag/pull/78) - canonical q3/s1 controlled evaluation。
 - [Issue #79](https://github.com/Liplus-Project/neuron-graph-rag/issues/79) / [PR #80](https://github.com/Liplus-Project/neuron-graph-rag/pull/80) - local MCP q3/s1 opt-in。
-

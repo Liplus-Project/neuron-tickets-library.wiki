@@ -1,0 +1,45 @@
+# Outcome-driven feedback deactivation
+
+## Question
+
+soft-startで加算したrelation feedbackを、古い成功履歴や誤帰属を残し続けず、疎に利用される正しい関係を時間経過だけで失わない形でどのように不活性化するか。
+
+## Current resolution
+
+最初の不活性化は、時間や未利用ではなく、保存済みtraceとcredited pathへ因果帰属できるnegative delayed outcomeによって駆動する可逆なcandidateとする。
+
+- `corrected` は、誤りへ明示的に帰属されたsoft-startまたはconfirmation contributionだけを正確に取り消す。
+- `rolled_back` は、参照された過去のreinforcement contributionを正確に取り消す。
+- `superseded` はrelationと証拠を削除せずdormantとして通常activationを抑制し、後から再活性化できる状態を保つ。
+- negative outcomeを固定量の罰へ変換せず、ledgerに保存したactual contributionをreversal単位とする。
+- candidateはdefault-offで実装し、mechanicsとfresh snapshot comparisonを通過するまでlibrary defaultまたはlocal serving policyへ採用しない。
+
+## Edges
+
+- **depends on** [soft-start-feedback-reinforcement](soft-start-feedback-reinforcement)
+- **depends on** [frozen-output-round-trip-integrity](frozen-output-round-trip-integrity)
+
+## Background
+
+soft-start policyによって、relationは最初の実利用から小さく活性化し、confirmed outcomeによって残りを確定し、後続confirmationを減衰加算できるようになった。一方、`corrected`、`rolled_back`、`superseded` はaudit記録に留まり、加算済みweightを変更しない。活性化だけを持つ系では、後から根拠が崩れた成功履歴や置き換え済み関係が残り続ける。
+
+単純な時間減衰や未利用回数は、利用頻度が疎なlocal NGRでは「重要だが滅多に使わない関係」と「不要になった関係」を区別できない。そこで第一段階は、因果帰属と可逆性を持つexact reversalに限定する。
+
+## Constraints
+
+- lexical、zero-hop、別source、uncredited edge、因果帰属できないtask failureを変更しない。
+- duplicate outcome、retry、idempotency replay、SQLite restartで二重減算しない。
+- reversalは対応するactual contributionを上限とし、基礎weight以下へのpunitive updateを行わない。
+- source document、node、edge、trace、outcome、frozen artifactを削除または遡及変更しない。
+- time decay、non-use decay、競争敗北による受動減衰は、実運用データを得た後の別判断に残す。
+- corrected、rolled_back、supersededの意味と状態遷移を分離し、一つの曖昧なnegative eventへ統合しない。
+
+## Conclusion
+
+不活性化の第一段階は、加算済み成功を一般的な罰で相殺するのではなく、根拠が崩れたactual contributionだけを可逆に取り消し、superseded relationを削除せずdormant化する。時間・未利用・競争に基づく自然減衰はこのcandidateへ含めない。
+
+## Related
+
+- [Issue #111](https://github.com/Liplus-Project/neuron-graph-rag/issues/111) - reversible outcome-driven feedback deactivationの実装と評価。
+- [PR #103](https://github.com/Liplus-Project/neuron-graph-rag/pull/103) - soft-start feedback reinforcement mechanics。
+- [PR #109](https://github.com/Liplus-Project/neuron-graph-rag/pull/109) - baseline-aware soft-start development / holdout support。

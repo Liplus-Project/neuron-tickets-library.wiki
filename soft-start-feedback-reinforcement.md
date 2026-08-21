@@ -13,9 +13,11 @@ relation source が初めて実利用された時点から永続 weight を変�
 - 最初の独立 `confirmed` は、soft-start 分を差し引いた残りを適用し、`used` と合わせて一回分の通常強化とする。
 - 二回目以降の独立 `confirmed` は、固定した decay ratio に従って減衰加算する。
 - same-source sibling normalization は `used` では発火させず、confirmation で実際に増加した credited delta だけを局所配分する。
-- exact multiplier、decay、mutation locality、rank trajectory は、既存 database の snapshot clone を用いた新規 result-free comparison で固定・検証してから local serving process を切り替える。
+- local policy は、最初の `used` に通常量の `0.25`、最初の `confirmed` に残りの `0.75`、後続 confirmation に decay ratio `0.5` を適用する。same-source sibling normalization は `1.0` を維持する。
 - snapshot comparison v1 は development で 7 hard gate 中 6 gate を通過したが、snapshot の credited edge が初期 evidence count `1` を持つのに q3/s1 の最初の発火を fresh `used_3` と固定したため `policy-boundaries` が不合格になった。soft-start schedule、learning latency / final quality、negative provisional bound、control safety、mutation locality / source isolation は通過したが、v1 は local cutover を支持しない。
-- 次の比較は v1 observed result を変更・再利用せず、fresh snapshot の登録初期 evidence state から q3/s1 の残り quorum と最初の mutation checkpoint を導出する baseline-aware successor とする。
+- baseline-aware successor v2 は v1 observed result を変更・再利用せず、fresh snapshot の登録初期 evidence state から q3/s1 の残り quorum と最初の mutation checkpoint を導出した。
+- baseline-aware snapshot comparison v2 は、result-free freeze と observation を別 PR に分け、development と holdout を各一度だけ実行した。両方で protocol integrity、baseline-aware q3 boundary、confirmed-only boundary、soft-start schedule、learning latency / quality、negative provisional bound、control safety、mutation locality / source isolation の 8 hard gate をすべて通過し、raw decision は `支持` となった。
+- この結果に基づき local NGR MCP config を soft-start policy へ切り替えた。既存 process には hot reload せず、次回 MCP process または Codex session restart から有効にする。
 
 ## Edges
 
@@ -42,7 +44,7 @@ used-evidence quorum `3` は、単一利用で順位が反転する過敏性を�
 
 ## Conclusion
 
-hard quorum と confirmed-only の二択をやめ、初回 `used` を小さな provisional update、最初の `confirmed` を残量確定、後続 confirmation を減衰加算として扱う target は維持する。ただし snapshot comparison v1 は既存 evidence state を gate に織り込めず local cutover を支持しなかった。v1 を保存したうえで、baseline-aware な fresh successor comparison を通過した場合だけ local serving policy に採用する。
+hard quorum と confirmed-only の二択をやめ、初回 `used` を小さな provisional update、最初の `confirmed` を残量確定、後続 confirmation を減衰加算として扱う。snapshot comparison v1 の不支持結果は既存 evidence state を gate に織り込めなかった証拠として保存する。baseline-aware な fresh successor comparison が development / holdout の両方で全 hard gate を通過したため、local serving policy は soft-start `0.25`、confirmation decay `0.5` を採用した。
 
 ## Related
 
@@ -51,3 +53,6 @@ hard quorum と confirmed-only の二択をやめ、初回 `used` を小さな p
 - [Issue #85](https://github.com/Liplus-Project/neuron-graph-rag/issues/85) / [PR #86](https://github.com/Liplus-Project/neuron-graph-rag/pull/86) - used+q3 と confirmed+diminishing の controlled comparison。
 - [Issue #89](https://github.com/Liplus-Project/neuron-graph-rag/issues/89) - frozen real-task shadow v3 observation stream。
 - [Issue #104](https://github.com/Liplus-Project/neuron-graph-rag/issues/104) / [PR #105](https://github.com/Liplus-Project/neuron-graph-rag/pull/105) - snapshot comparison v1 の result-free freeze、6/7 development gate、不支持停止。
+- [Issue #106](https://github.com/Liplus-Project/neuron-graph-rag/issues/106) / [PR #107](https://github.com/Liplus-Project/neuron-graph-rag/pull/107) - baseline-aware v2 の result-free freeze。
+- [Issue #108](https://github.com/Liplus-Project/neuron-graph-rag/issues/108) / [PR #109](https://github.com/Liplus-Project/neuron-graph-rag/pull/109) - development / holdout 各一回の observation、両方 8/8 hard gate pass、支持。
+- [Issue #110](https://github.com/Liplus-Project/neuron-graph-rag/issues/110) - 評価済み commit への local MCP cutover、rollback と source DB 不変証跡。

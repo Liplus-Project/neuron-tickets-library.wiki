@@ -13,6 +13,7 @@ soft-startで加算したrelation feedbackを、古い成功履歴や誤帰属�
 - `superseded` はrelationと証拠を削除せずdormantとして通常activationを抑制し、後から再活性化できる状態を保つ。
 - negative outcomeを固定量の罰へ変換せず、ledgerに保存したactual contributionをreversal単位とする。
 - candidateはdefault-offで実装し、mechanicsとfresh snapshot comparisonを通過するまでlibrary defaultまたはlocal serving policyへ採用しない。
+- result-free freezeとobservationは別Issue / PRに分け、squash merge後もregistered output不在のfreeze境界をmain履歴から検証できるようにする。
 
 ## Edges
 
@@ -33,6 +34,7 @@ soft-start policyによって、relationは最初の実利用から小さく活�
 - source document、node、edge、trace、outcome、frozen artifactを削除または遡及変更しない。
 - time decay、non-use decay、競争敗北による受動減衰は、実運用データを得た後の別判断に残す。
 - corrected、rolled_back、supersededの意味と状態遷移を分離し、一つの曖昧なnegative eventへ統合しない。
+- freeze Issueではdevelopment / holdoutを実行せず、merge後のsuccessor observation Issueで各splitを一度だけ実行する。
 
 ## Conclusion
 

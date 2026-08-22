@@ -18,3 +18,4 @@
 - [[Real-task shadow feedback validation|real-task-shadow-feedback-validation]]
 - [[Frozen output round-trip integrity|frozen-output-round-trip-integrity]]
 - [[Historical freeze verification boundary|historical-freeze-verification-boundary]]
+- [[SQLite canonical judgment graph|sqlite-canonical-judgment-graph]]

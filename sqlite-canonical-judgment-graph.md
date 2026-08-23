@@ -10,6 +10,8 @@ NGR リポジトリ自身を先行実験対象とし、判断ノード、根拠�
 
 GitHub Wiki は正本から外し、必要に応じて SQLite から生成する人間向け view とする。今回の先行実験では Wiki 表示の完全互換を必須条件にしないが、SQLite の判断データ、関係、変更履歴を失わない backup、復旧、決定論的 export または再構築可能性は維持する。
 
+暫定運用では、人間に対する Decision Structure Wiki を読み取り専用とする。人間は Wiki を直接編集せず、判断の追加、更新、置換、休眠、復元は SQLite の domain API を通す。自動生成機構が未実装の間は現行 Wiki snapshot を読み取り専用で保持し、実装後は SQLite から一方向に生成する view とする。いずれも Wiki の本文や構造を SQLite への逆入力には使わない。
+
 ## Edges
 
 - **depends on** [github-rag-mcp-replacement-compatibility](github-rag-mcp-replacement-compatibility)
@@ -27,12 +29,18 @@ GitHub Wiki は正本から外し、必要に応じて SQLite から生成する
 - dangling edge、部分更新、二重 successor は fail closed にする。
 - 既存 retrieval、feedback、MCP contract の既定挙動を壊さない。
 - 既存 Wiki entry の本番移行は、fixture migration と round-trip integrity の検証後に行う。
+- 暫定運用中、人間による Decision Structure Wiki の直接編集を行わない。
+- Wiki は SQLite からの一方向生成 view とし、stable identity、revision、lifecycle、provenance、typed relation は SQLite だけで管理する。
+- Wiki 自動生成が実装されるまでは、SQLite の変更が現行 Wiki snapshot に自動反映されるとは主張しない。
+- 人間による編集が必要になった場合は、stable identity と競合解決を備えた双方向同期を別判断として設計するまで本制約を維持する。
 
 ## Conclusion
 
-NGR の判断構造は SQLite 内の machine-native graph を将来の正本とする。最初の変更は judgment lifecycle schema、domain write API、deterministic import/export、backup/restore、integrity tests を実装し、Wiki は optional generated view へ下げるための基礎を作る。
+NGR の判断構造は SQLite 内の machine-native graph を正本とする。暫定的に、人間は Decision Structure Wiki を読むだけとし、判断の変更は SQLite の domain API に集約する。自動生成機構が未実装の間は Wiki snapshot を読み取り専用で保持し、実装後は一方向に生成する optional view とする。人間編集を再導入する場合だけ双方向同期の設計を改めて判断する。
 
 ## Related
 
 - [SQLite canonical judgment graph implementation](https://github.com/Liplus-Project/neuron-graph-rag/issues/116)
+- [Li+ and NGR Wiki migration pilot](https://github.com/Liplus-Project/neuron-graph-rag/issues/118)
+- [Pilot migration implementation](https://github.com/Liplus-Project/neuron-graph-rag/pull/119)
 - [Decision Structure](Decision-Structure)

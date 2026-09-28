@@ -21,7 +21,7 @@ relation source が初めて実利用された時点から永続 weight を変�
 
 ## Edges
 
-- **supersedes** [confirmed-outcome-feedback-reinforcement](confirmed-outcome-feedback-reinforcement)
+- **supersedes** [decision-confirmed-outcome-feedback-reinforcement](decision-confirmed-outcome-feedback-reinforcement)
 - **depends on** [real-task-shadow-feedback-validation](real-task-shadow-feedback-validation)
 - **depends on** [frozen-output-round-trip-integrity](frozen-output-round-trip-integrity)
 

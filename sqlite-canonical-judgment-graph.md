@@ -14,7 +14,7 @@ GitHub Wiki は正本から外し、必要に応じて SQLite から生成する
 
 ## Edges
 
-- **depends on** [github-rag-mcp-replacement-compatibility](github-rag-mcp-replacement-compatibility)
+- **depends on** [decision-github-rag-mcp-replacement-compatibility](decision-github-rag-mcp-replacement-compatibility)
 
 ## Background
 

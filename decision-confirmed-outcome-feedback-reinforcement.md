@@ -19,7 +19,7 @@
 
 ## Edges
 
-- **supersedes** [evidence-gated-local-feedback-reinforcement](evidence-gated-local-feedback-reinforcement)
+- **supersedes** [decision-evidence-gated-local-feedback-reinforcement](decision-evidence-gated-local-feedback-reinforcement)
 - **depends on** [ceiling-aware-feedback-adaptation-gate](ceiling-aware-feedback-adaptation-gate)
 - **depends on** [frozen-output-round-trip-integrity](frozen-output-round-trip-integrity)
 

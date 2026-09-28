@@ -16,7 +16,7 @@ controlled corpus 上で confirmed-triggered reinforcement の誤強化回避が
 
 ## Edges
 
-- **depends on** [confirmed-outcome-feedback-reinforcement](confirmed-outcome-feedback-reinforcement)
+- **depends on** [decision-confirmed-outcome-feedback-reinforcement](decision-confirmed-outcome-feedback-reinforcement)
 - **depends on** [frozen-output-round-trip-integrity](frozen-output-round-trip-integrity)
 
 ## Background

@@ -12,7 +12,7 @@ freeze 前に、非 alphabetical な registered gate order と synthetic placeho
 
 ## Edges
 
-- **informs** [evidence-gated-local-feedback-reinforcement](evidence-gated-local-feedback-reinforcement)
+- **informs** [decision-evidence-gated-local-feedback-reinforcement](decision-evidence-gated-local-feedback-reinforcement)
 
 ## Background
 

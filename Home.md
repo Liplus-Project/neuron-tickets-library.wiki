@@ -1,5 +1,4 @@
 # Neuron Graph RAG Wiki
-<img width="400" height="400" alt="ネオン輝くニューロングラフ・ロゴ" src="https://github.com/user-attachments/assets/883f5614-057f-4032-9127-3c6acbf2043b" />
 
 Neuron Graph RAG（NGR）は、ハイブリッド検索、型付き知識グラフ、決定論的な活性伝播、成功フィードバックを、一つの観測可能な RAG パイプラインとして検証するプロジェクトです。現段階は MVP であり、実運用での有効性はまだ検証されていません。
 

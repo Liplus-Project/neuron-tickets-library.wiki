@@ -6,6 +6,8 @@ NGR 自身の Decision Structure を、人間向け Wiki entry ではなく mach
 
 ## Current resolution
 
+この judgment は、NGR 自身の Decision Structure の正本を GitHub Wiki とする [wiki-canonical-decision-structure](wiki-canonical-decision-structure) に supersede された。以下の SQLite 正本と Wiki 生成 view の判断は、#116 / #118 / #119 の経緯として保持し、遡及変更しない。
+
 NGR リポジトリ自身を先行実験対象とし、判断ノード、根拠、状態、provenance、typed relation の正本を NGR の SQLite へ移す。AI は raw SQL ではなく、判断追加、更新、置換、休眠、復元、削除候補を原子的に処理する domain-level write API を使う。
 
 GitHub Wiki は正本から外し、必要に応じて SQLite から生成する人間向け view とする。今回の先行実験では Wiki 表示の完全互換を必須条件にしないが、SQLite の判断データ、関係、変更履歴を失わない backup、復旧、決定論的 export または再構築可能性は維持する。

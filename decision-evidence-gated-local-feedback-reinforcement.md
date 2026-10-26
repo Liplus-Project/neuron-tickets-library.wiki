@@ -51,7 +51,7 @@ used-evidence quorum `3` / normalization `1.0` は controlled development / hold
 - [PR #73](https://github.com/Liplus-Project/neuron-graph-rag/pull/73) - rank-elasticity runner。
 - [Issue #77](https://github.com/Liplus-Project/neuron-graph-rag/issues/77) - fresh canonical evidence-gate evaluation。
 - [PR #78](https://github.com/Liplus-Project/neuron-graph-rag/pull/78) - immutable development / holdout results。
-- [Canonical evidence gate evaluation](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/canonical-evidence-gate-evaluation.md)
-- [Feedback rank elasticity](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/feedback-rank-elasticity.md)
+- [Canonical evidence gate evaluation](https://github.com/Liplus-Project/neuron-graph-rag/blob/c23d014dfd3620acb415a925a4701e04202c20c1/docs/canonical-evidence-gate-evaluation.md) - #313 で削除される前の版。
+- [Feedback rank elasticity](https://github.com/Liplus-Project/neuron-graph-rag/blob/c23d014dfd3620acb415a925a4701e04202c20c1/docs/feedback-rank-elasticity.md) - #313 で削除される前の版。
 - [Sibling relation feedback normalization](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/sibling-relation-feedback-normalization.md)
-- [Anchored fusion calibration experiment](https://github.com/Liplus-Project/neuron-graph-rag/blob/main/docs/anchored-fusion-calibration-experiment.md)
+- [Anchored fusion calibration experiment](https://github.com/Liplus-Project/neuron-graph-rag/blob/c23d014dfd3620acb415a925a4701e04202c20c1/docs/anchored-fusion-calibration-experiment.md) - #313 で削除される前の版。

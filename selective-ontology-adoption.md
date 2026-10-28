@@ -10,7 +10,7 @@ NGR はオントロジーを全面採用せず、複数 AI が概念と関係の
 
 ## Edges
 
-- **depends on** [sqlite-canonical-judgment-graph](sqlite-canonical-judgment-graph)
+- **depends on** [wiki-canonical-decision-structure](wiki-canonical-decision-structure)
 
 ## Background
 

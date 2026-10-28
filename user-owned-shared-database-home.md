@@ -6,11 +6,11 @@ NGR の永続 local database をどこに置き、同一端末・同一ユーザ
 
 ## Current resolution
 
-NGR の永続 local database は user-owned な `~/.ngrdb/knowledge.db` を既定正本とし、同一端末・同一ユーザーの複数 AI client が共有する。明示 `--database` と `NGR_DATABASE` は既定値を上書きする。
+NGR の永続 local database は user-owned な `~/.ngr/db/knowledge.db` を既定正本とし、同一端末・同一ユーザーの複数 AI client が共有する。明示 `--database` と `NGR_DATABASE` は既定値を上書きする。
 
 ## Edges
 
-- **depends on** [sqlite-canonical-judgment-graph](sqlite-canonical-judgment-graph)
+- **depends on** [wiki-canonical-decision-structure](wiki-canonical-decision-structure)
 
 ## Background
 

@@ -48,5 +48,6 @@ result-free mechanicsをmainへ固定した後、登録済みprivate snapshot上
 - [Issue #111](https://github.com/Liplus-Project/neuron-graph-rag/issues/111) - reversible outcome-driven feedback deactivationの実装と評価。
 - [PR #112](https://github.com/Liplus-Project/neuron-graph-rag/pull/112) - mechanicsとresult-free freeze。
 - [Issue #113](https://github.com/Liplus-Project/neuron-graph-rag/issues/113) / [PR #114](https://github.com/Liplus-Project/neuron-graph-rag/pull/114) - development / conditional holdoutの一回限り観測。
+- [Issue #115](https://github.com/Liplus-Project/neuron-graph-rag/issues/115) - 当時のlocal Codex deploymentへのcutover記録。
 - [PR #103](https://github.com/Liplus-Project/neuron-graph-rag/pull/103) - soft-start feedback reinforcement mechanics。
 - [PR #109](https://github.com/Liplus-Project/neuron-graph-rag/pull/109) - baseline-aware soft-start development / holdout support。

@@ -14,6 +14,7 @@ soft-startで加算したrelation feedbackを、古い成功履歴や誤帰属�
 - negative outcomeを固定量の罰へ変換せず、ledgerに保存したcredited edgeのactual deltaと、その同じcontributionが発生させたsame-source sibling normalization deltaの全体を一つのreversal単位とする。
 - candidateはdefault-offを維持する。固定local snapshot上のdevelopment / holdoutは各一度の観測で8/8 hard gateを通過したため、local serving policyへの可逆cutoverは許可するが、library defaultまたは一般化の根拠にはしない。
 - result-free freezeとobservationは別Issue / PRに分け、squash merge後もregistered output不在のfreeze境界をmain履歴から検証できるようにする。
+- shared app（`NGR.exe --shared` / `--http`）では `~/.ngr/config.json` の field で有効化する（PR #335、release v0.3.2）。このPCでは2026-11-01にoutcome-driven deactivation `true`（soft_start `0.25`、decay `0.5`、sibling normalization `1.0` と併せて）で有効化し、service identityで確認した。それ以前は2026-09-30のhome移行で旧server.pyの引数が落ちていた。
 
 ## Edges
 

@@ -18,6 +18,7 @@ relation source が初めて実利用された時点から永続 weight を変�
 - baseline-aware successor v2 は v1 observed result を変更・再利用せず、fresh snapshot の登録初期 evidence state から q3/s1 の残り quorum と最初の mutation checkpoint を導出した。
 - baseline-aware snapshot comparison v2 は、result-free freeze と observation を別 PR に分け、development と holdout を各一度だけ実行した。両方で protocol integrity、baseline-aware q3 boundary、confirmed-only boundary、soft-start schedule、learning latency / quality、negative provisional bound、control safety、mutation locality / source isolation の 8 hard gate をすべて通過し、raw decision は `支持` となった。
 - この結果に基づき local NGR MCP config を soft-start policy へ切り替えた。既存 process には hot reload せず、次回 MCP process または Codex session restart から有効にする。
+- shared app（`NGR.exe --shared` / `--http`）では `~/.ngr/config.json` の field で有効化する（PR #335、release v0.3.2）。このPCでは2026-11-01に soft_start `0.25`、decay `0.5`、sibling normalization `1.0`、outcome-driven deactivation `true` で有効化し、service identity で確認した。それ以前は2026-09-30のhome移行で旧 server.py の引数が落ちていた。
 
 ## Edges
 
